@@ -1,0 +1,62 @@
+# Build outputs
+build/
+build_*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.cmake
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.pdb
+
+# Generated PCAPs and filtered outputs
+/*.pcap
+/*.pcapng
+
+# Generated local reports
+/*_report.json
+/simple_report.json
+/mt_report.json
+
+# Keep the dashboard demo report tracked
+!dashboard/sample_report.json
+
+# Temporary dashboard/browser previews
+/dashboard_preview_*.png
+/dashboard_demo_preview.png
+/dashboard_chrome_profile/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and OS files
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore docs folder and DPI spec (local docs not pushed)
+docs/
+docs/DPI_SPEC.md

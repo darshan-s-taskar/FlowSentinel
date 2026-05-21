@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowSentinel Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <h1>FlowSentinel</h1>
+          <p id="engineLabel">Awaiting DPI report</p>
+        </div>
+      </div>
+      <div class="actions">
+        <span id="sourceBadge" class="badge neutral">Loading sample</span>
+        <label class="file-control" for="reportInput">
+          <span aria-hidden="true">+</span>
+          <span>Load JSON</span>
+        </label>
+        <input id="reportInput" type="file" accept="application/json,.json">
+      </div>
+    </header>
+
+    <section id="statusPanel" class="status-panel" hidden></section>
+
+    <section class="traffic-state" aria-label="Forwarding status">
+      <div class="state-card allowed">
+        <span class="state-dot" aria-hidden="true"></span>
+        <div>
+          <span>Forwarded Traffic</span>
+          <strong id="forwardedState">0 packets</strong>
+        </div>
+      </div>
+      <div class="state-card blocked">
+        <span class="state-dot" aria-hidden="true"></span>
+        <div>
+          <span>Blocked Traffic</span>
+          <strong id="blockedState">0 packets</strong>
+        </div>
+      </div>
+      <div class="state-card neutral">
+        <span class="state-dot" aria-hidden="true"></span>
+        <div>
+          <span>Enforcement</span>
+          <strong id="enforcementState">No rules active</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="overview-grid" aria-label="Traffic summary">
+      <article class="metric-card">
+        <span class="metric-label">Total Packets</span>
+        <strong id="totalPackets">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Forwarded</span>
+        <strong id="forwardedPackets">0</strong>
+      </article>
+      <article class="metric-card danger">
+        <span class="metric-label">Dropped</span>
+        <strong id="droppedPackets">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Total Bytes</span>
+        <strong id="totalBytes">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">TCP Packets</span>
+        <strong id="tcpPackets">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">UDP Packets</span>
+        <strong id="udpPackets">0</strong>
+      </article>
+    </section>
+
+    <section class="file-strip" aria-label="Loaded files">
+      <span id="packetMix">TCP 0 / UDP 0</span>
+      <span id="dropRate">0% drop rate</span>
+      <span id="filePair">No files loaded</span>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel app-panel">
+        <div class="panel-heading">
+          <h2>Application Breakdown</h2>
+          <span id="appCount" class="badge">0 apps</span>
+        </div>
+        <div id="appBars" class="bar-list"></div>
+      </article>
+
+      <article class="panel rules-panel">
+        <div class="panel-heading">
+          <h2>Active Rules</h2>
+          <span id="ruleCount" class="badge neutral">0 rules</span>
+        </div>
+        <div id="rulesList" class="rules-list"></div>
+      </article>
+
+      <article class="panel domains-panel">
+        <div class="panel-heading">
+          <h2>Detected Domains</h2>
+          <span id="domainCount" class="badge">0 domains</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Application</th>
+                <th>Disposition</th>
+              </tr>
+            </thead>
+            <tbody id="domainsBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="threadPanel" class="panel thread-panel">
+        <div class="panel-heading">
+          <h2>Thread Stats</h2>
+          <span id="threadMode" class="badge neutral">Single-threaded</span>
+        </div>
+        <div id="threadStats" class="thread-stats"></div>
+      </article>
+    </section>
+  </main>
+  <script id="demoReport" type="application/json">
+{
+  "app": "FlowSentinel",
+  "engine": "dpi_engine",
+  "input_file": "test_dpi.pcap",
+  "output_file": "output_mt.pcap",
+  "total_packets": 8,
+  "total_bytes": 946,
+  "tcp_packets": 7,
+  "udp_packets": 1,
+  "forwarded_packets": 6,
+  "dropped_packets": 2,
+  "active_rules": {
+    "blocked_ips": [],
+    "blocked_apps": ["YouTube"],
+    "blocked_domains": ["facebook"]
+  },
+  "application_breakdown": {
+    "DNS": 1,
+    "Facebook": 1,
+    "GitHub": 1,
+    "Google": 1,
+    "HTTP": 1,
+    "TikTok": 1,
+    "Unknown": 1,
+    "YouTube": 1
+  },
+  "detected_domains": [
+    { "domain": "example.com", "app": "HTTP" },
+    { "domain": "github.com", "app": "GitHub" },
+    { "domain": "www.facebook.com", "app": "Facebook" },
+    { "domain": "www.google.com", "app": "Google" },
+    { "domain": "www.tiktok.com", "app": "TikTok" },
+    { "domain": "www.youtube.com", "app": "YouTube" }
+  ],
+  "thread_stats": {
+    "reader": { "packets": 8, "bytes": 946, "enqueue_failures": 0 },
+    "writer": { "packets": 6, "bytes": 685, "write_failures": 0 },
+    "load_balancers": [
+      { "id": 0, "packets_seen": 4, "packets_dispatched": 4, "invalid_packets": 0, "dispatch_failures": 0, "per_fast_path": [2, 2] },
+      { "id": 1, "packets_seen": 4, "packets_dispatched": 4, "invalid_packets": 0, "dispatch_failures": 0, "per_fast_path": [2, 2] }
+    ],
+    "fast_paths": [
+      { "id": 0, "packets_seen": 4, "packets_parsed": 4, "tcp_packets": 3, "udp_packets": 1, "forwarded_packets": 4, "dropped_packets": 0, "invalid_packets": 0, "bytes_seen": 431, "output_push_failures": 0 },
+      { "id": 1, "packets_seen": 4, "packets_parsed": 4, "tcp_packets": 4, "udp_packets": 0, "forwarded_packets": 2, "dropped_packets": 2, "invalid_packets": 0, "bytes_seen": 515, "output_push_failures": 0 }
+    ]
+  }
+}
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

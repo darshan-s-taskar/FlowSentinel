@@ -1,0 +1,47 @@
+{
+  "app": "FlowSentinel",
+  "engine": "dpi_engine",
+  "input_file": "test_dpi.pcap",
+  "output_file": "output_mt.pcap",
+  "total_packets": 8,
+  "total_bytes": 946,
+  "tcp_packets": 7,
+  "udp_packets": 1,
+  "forwarded_packets": 6,
+  "dropped_packets": 2,
+  "active_rules": {
+    "blocked_ips": [],
+    "blocked_apps": ["YouTube"],
+    "blocked_domains": ["facebook"]
+  },
+  "application_breakdown": {
+    "DNS": 1,
+    "Facebook": 1,
+    "GitHub": 1,
+    "Google": 1,
+    "HTTP": 1,
+    "TikTok": 1,
+    "Unknown": 1,
+    "YouTube": 1
+  },
+  "detected_domains": [
+    { "domain": "example.com", "app": "HTTP" },
+    { "domain": "github.com", "app": "GitHub" },
+    { "domain": "www.facebook.com", "app": "Facebook" },
+    { "domain": "www.google.com", "app": "Google" },
+    { "domain": "www.tiktok.com", "app": "TikTok" },
+    { "domain": "www.youtube.com", "app": "YouTube" }
+  ],
+  "thread_stats": {
+    "reader": { "packets": 8, "bytes": 946, "enqueue_failures": 0 },
+    "writer": { "packets": 6, "bytes": 685, "write_failures": 0 },
+    "load_balancers": [
+      { "id": 0, "packets_seen": 4, "packets_dispatched": 4, "invalid_packets": 0, "dispatch_failures": 0, "per_fast_path": [2, 2] },
+      { "id": 1, "packets_seen": 4, "packets_dispatched": 4, "invalid_packets": 0, "dispatch_failures": 0, "per_fast_path": [2, 2] }
+    ],
+    "fast_paths": [
+      { "id": 0, "packets_seen": 4, "packets_parsed": 4, "tcp_packets": 3, "udp_packets": 1, "forwarded_packets": 4, "dropped_packets": 0, "invalid_packets": 0, "bytes_seen": 431, "output_push_failures": 0 },
+      { "id": 1, "packets_seen": 4, "packets_parsed": 4, "tcp_packets": 4, "udp_packets": 0, "forwarded_packets": 2, "dropped_packets": 2, "invalid_packets": 0, "bytes_seen": 515, "output_push_failures": 0 }
+    ]
+  }
+}
